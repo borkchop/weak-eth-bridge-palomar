@@ -1,0 +1,56 @@
+name = "WeakETHBridge"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+exponentiation.threshold = 2048
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+# The proof development, ported from borkchop/weak-eth-bridge@676307b.
+[[lean_lib]]
+name = "WeakETHBridge"
+globs = ["WeakETHBridge.+"]
+
+# anthropics/formal-math@487d559, eth/proof/consequences (Apache-2.0), vendored subset.
+[[lean_lib]]
+name = "vendor_consequences"
+srcDir = "vendor/consequences"
+roots = ["CountKSat.Defs", "CountKSat.Host", "CountKSat.Interfaces", "WidthK.Decode"]
+
+# anthropics/formal-math@487d559, eth/proof/machines (Apache-2.0), vendored subset.
+[[lean_lib]]
+name = "vendor_machines"
+srcDir = "vendor/machines"
+roots = ["StepMachines.Math.Code", "StepMachines.Math.CodeMore", "StepMachines.Math.CodeSeq", "StepMachines.Math.CutWord", "StepMachines.Math.Digits", "StepMachines.Math.Formula", "StepMachines.Math.GridArith", "StepMachines.Math.Pull", "StepMachines.Math.RebalanceArith", "StepMachines.Math.SatArith", "StepMachines.Math.SatNet", "StepMachines.Math.SideCodes", "StepMachines.Math.SideNet", "StepMachines.Math.SideX", "StepMachines.Math.Sparse", "StepMachines.Math.Sparsify", "StepMachines.Math.SparsifyCount", "StepMachines.Math.SparsifyList", "StepMachines.Math.SparsifyProg", "StepMachines.Math.SparsifyStep", "StepMachines.Math.SparsifyTree", "StepMachines.Prog.Brute", "StepMachines.Prog.BruteE", "StepMachines.Prog.Chunks", "StepMachines.Prog.Comb", "StepMachines.Prog.Count", "StepMachines.Prog.CountNet", "StepMachines.Prog.CutProg", "StepMachines.Prog.Decode", "StepMachines.Prog.GridCount", "StepMachines.Prog.GridDefs", "StepMachines.Prog.GridLoop", "StepMachines.Prog.NetProg", "StepMachines.Prog.NetRun", "StepMachines.Prog.NetVal", "StepMachines.Prog.Range", "StepMachines.Prog.Sat", "StepMachines.Prog.Side", "StepMachines.Prog.SideBasics", "StepMachines.Prog.SidePresents", "StepMachines.Prog.Spec", "StepMachines.Prog.Stepped", "StepMachines.Prog.Walk", "ToTuring.Bound", "ToTuring.Closure.Basic", "ToTuring.Closure.Cases", "ToTuring.Closure.Fold", "ToTuring.Enc", "ToTuring.EncLemmas", "ToTuring.Lib.Bool", "ToTuring.Lib.Int", "ToTuring.Lib.List1", "ToTuring.Lib.List1b", "ToTuring.Lib.List2", "ToTuring.Lib.List3", "ToTuring.Lib.Nat1", "ToTuring.Lib.Nat1b", "ToTuring.Lib.Nat2", "ToTuring.Lib.Table", "ToTuring.Lib.Unary", "ToTuring.Machine.Host", "ToTuring.Machine.Lift", "ToTuring.Poly.Sparsify", "ToTuring.PolyT", "ToTuring.TM.Frag", "ToTuring.TM.Move", "ToTuring.TM.Ops", "ToTuring.TM.Rename", "ToTuring.TM.Run", "ToTuring.TM.Stacks", "ToTuring.TM.Tree"]
+
+# anthropics/formal-math@487d559, eth/proof/networks (Apache-2.0), vendored subset.
+[[lean_lib]]
+name = "vendor_networks"
+srcDir = "vendor/networks"
+roots = ["Groundwork.Cross.Bit", "Groundwork.Cross.Cuts", "Groundwork.Grid.Defs", "Groundwork.Grid.Expand", "Groundwork.Grid.Grid", "Groundwork.Grid.RowNet", "Groundwork.Grid.Size", "Groundwork.Net.Calculus", "Groundwork.Net.Colouring", "Groundwork.Net.ColouringNet", "Groundwork.Net.Defs", "Groundwork.Net.Net"]
+
+# anthropics/formal-math@487d559, eth/proof/sparsification (Apache-2.0), vendored subset.
+[[lean_lib]]
+name = "vendor_sparsification"
+srcDir = "vendor/sparsification"
+roots = ["SparsifyWidthK.Defs", "SparsifyWidthK.DefsProg", "SparsifyWidthK.Interfaces"]
+
+# anthropics/formal-math@487d559, eth/proof/statements (Apache-2.0), vendored subset.
+[[lean_lib]]
+name = "vendor_statements"
+srcDir = "vendor/statements"
+roots = ["CountKSatStatement", "KSatStatement", "NetworkStatements", "StepMachineStatements", "ThreeSatStatement"]

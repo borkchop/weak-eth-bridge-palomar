@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The textbook Weak ETH implies OpenAI's multitape WeakETH"
+  description: >-
+    We prove in Lean that the textbook Weak Exponential Time Hypothesis implies
+    the variable-count Weak ETH used by OpenAI. The textbook form says that no
+    Mathlib TM2 machine decides 3-SAT, given as a plain bitstring encoding of
+    3-CNF formulas, within C·2^(L^(1-ε)) steps on inputs of length L, for any
+    0 < ε < 1 and any C. OpenAI's form says that no deterministic finite
+    multitape machine decides CNF satisfiability with a power saving in the
+    exponent, measured by variable count and allowing polynomial input
+    overhead. OpenAI's definitions are copied verbatim from openai/math. Its
+    comparator-certified theorem main_of_weakETH, the Ω(n·√log n) lower bound
+    for multitape integer multiplication (essentially tight), therefore also
+    holds under the textbook statement. The proof has three steps. It
+    simulates a multitape machine on Mathlib's TM2 stack machines with
+    constant overhead per step. It composes TM2 machines with additive time
+    bounds. It builds a polynomial-time re-encoder from the textbook CNF
+    encoding to OpenAI's, using the PolyT toolkit of Anthropic's Groundwork
+    library. The work was carried out with AI agents directed by the author.
+    Stage A, the reduction to a simulation hypothesis, was independently
+    replayed by a community reviewer.
+  authors:
+    - "Daniel M. Borkhus"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Daniel M. Borkhus"
+
+classification:
+  arxiv: ["cs.CC", "cs.LO"]
+  msc2020: ["68Q15", "68Q17", "03B35"]
+
+sources:
+  - title: "The textbook Weak Exponential Time Hypothesis for 3-SAT implies OpenAI's variable-count multitape WeakETH"
+    type: original-proof
+    relationship: other
+    note: >-
+      To our knowledge, the implication and its machine-checked proof are first
+      presented by this formalization.
+  - title: "The logarithmic exponent of integer multiplication on tapes (openai/math, family 379)"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MultitapeWeakETH.lean"
+    type: other
+    location: "https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6"
+    relationship: background
+    note: >-
+      Manuscript collection and Lean library. The definitions of
+      OAI.Computability.MultitapeWeakETH.WeakETH and its dependencies are
+      copied verbatim (lines 19-175 of the challenge file) into Challenge.lean.
+      This work proves a hypothesis of OpenAI's theorem; it does not formalize
+      the manuscript.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "ETH is Dead, Long Live SH"
+    authors:
+      - "MIT Hardness Group"
+      - "Josh Brunner"
+      - "Erik D. Demaine"
+      - "Fabian Frei"
+      - "Timothy Gomez"
+      - "Markus Hecher"
+      - "Jeffery Li"
+      - "Jayson Lynch"
+    id: "arXiv:2611.02650"
+    type: paper
+    location: "https://arxiv.org/abs/2611.02650"
+    relationship: background
+    note: "Context on the Satisfiability Hypothesis and the Weak ETH."
+    author_endorsement: "not-contacted"
+  - title: "Anthropic formal-math, eth: a Lean formalization around the Exponential Time Hypothesis (Groundwork toolkit)"
+    authors:
+      - "Anthropic, PBC"
+    id: "https://github.com/anthropics/formal-math/tree/487d55985d80f85f6b749248c513ec43eae38336/eth"
+    type: other
+    relationship: background
+    note: >-
+      Lean library, not a mathematical source of the result. 95 modules of
+      eth/proof are vendored under vendor/ as a proof-only dependency.
+      PolyT is used for polynomial-time computability on Mathlib's TM2, and
+      CountKSat.exists_tmW for the CNF decoder. The patches are listed in
+      vendor/PATCHES.md.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/borkchop/weak-eth-bridge/tree/676307b"
+    relationship: other
+    note: >-
+      The same author's earlier, non-module version of this proof (Lean
+      v4.33.1), ported here to Lean's module system and to a newer toolchain.
+  - id: "https://github.com/anthropics/formal-math/tree/487d55985d80f85f6b749248c513ec43eae38336/eth"
+    relationship: builds-on
+    note: "Vendored proof-only dependency (Groundwork PolyT toolkit)."
+
+status:
+  scope: >-
+    Fully formalized: the stated implication, with no remaining hypotheses.
+    OpenAI's definitions are reproduced verbatim. The textbook statement
+    (SiteWeakETH) uses Mathlib's TM2ComputableInTime with encodeBool and a
+    plain bitstring encoding of 3-CNFs (a unary width header, then fixed-width
+    literals). The composition with OpenAI's main_of_weakETH is not part of
+    this entry; it follows by applying that theorem to the conclusion.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        AI coding agents, directed and reviewed by the author, wrote and
+        repaired the Lean proofs. Lean, Lake, Mathlib, and Comparator were used
+        for checking. Research assistance (literature and overlap checks) from
+        Grok (xAI); it did not write Lean code.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud sessions"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The author chose the statement and the proof plan in stages (A, B, C1, C2a-c).
+    AI agents wrote the Lean code under the author's direction. Each stage was
+    checked with #print axioms, and the final statement was checked with
+    Comparator.
+
+fidelity:
+  divergences: >-
+    None known. The hypothesis is the textbook Weak ETH as drafted for the Left
+    to Solve proposal "The Weak Exponential Time Hypothesis (Satisfiability
+    Hypothesis)". The conclusion is OpenAI's WeakETH, copied verbatim.
+
+review:
+  status: "mechanically checked; not peer reviewed"
+  reviewers:
+    - "sturdy4days (independent replay of Stage A, lefttosolve2/open-math-agents PR #167973)"
+  notes: >-
+    Lean and Comparator check the proof and the axiom set. A community
+    reviewer independently replayed Stage A. There has been no peer review.
+
+alignment:
+  namespace: "WeakETHBridge"
+  statements:
+    - source: "Textbook Weak ETH implies OpenAI's WeakETH (main_of_weakETH hypothesis)"
+      lean: "WeakETHBridge.siteWeakETH_implies_openAI_WeakETH"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution.lean from WeakETHBridge.C2c.siteWeakETH_implies_openAI_WeakETH_unconditional."
+
+acknowledgements: >-
+  OpenAI, for the definitions copied verbatim from openai/math (Apache-2.0).
+  Anthropic, for the Groundwork toolkit in anthropics/formal-math (Apache-2.0).
+  The MIT Hardness Group, for the Satisfiability Hypothesis and Weak ETH
+  context. sturdy4days, for reviewing Stage A.
