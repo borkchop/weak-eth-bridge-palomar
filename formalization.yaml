@@ -49,7 +49,7 @@ sources:
     note: >-
       Manuscript collection and Lean library. The definitions of
       OAI.Computability.MultitapeWeakETH.WeakETH and its dependencies are
-      copied verbatim (lines 19-175 of the challenge file) into Challenge.lean.
+      copied verbatim into Challenge.lean (source lines 19-175; Challenge.lean lines 39-197).
       This work proves a hypothesis of OpenAI's theorem; it does not formalize
       the manuscript.
     license: "Apache-2.0"
@@ -105,7 +105,7 @@ status:
     this entry; it follows by applying that theorem to the conclusion.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
